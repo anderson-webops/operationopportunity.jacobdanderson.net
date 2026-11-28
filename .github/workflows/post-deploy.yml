@@ -24,6 +24,9 @@ jobs:
         with:
           node-version: 26.13.1
 
+      - name: Isolate the pinned Node executable
+        run: bash scripts/prepare-github-node.sh
+
       - name: Select verified build-only tools
         run: node scripts/build-tools.mjs --print-bin >> "$GITHUB_PATH"
 
